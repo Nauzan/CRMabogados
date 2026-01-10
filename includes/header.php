@@ -1,10 +1,9 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM Abogados - Prestigio Jurídico</title>
+    <title>CRM Abogados-Jurídico</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css">
     <style>
         :root { 
@@ -126,73 +125,3 @@ window.onclick = function(event) {
     }
 }
 </script>
-=======
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>CRM Abogados</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css" rel="stylesheet">
-    <style>
-        /* Ajuste para que el contenido no quede pegado al menú */
-        .page-wrapper { margin-top: 20px; }
-    </style>
-</head>
-<body>
-
-<header class="navbar navbar-expand-md navbar-dark d-print-none bg-primary">
-    <div class="container-xl">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
-            <a href="dashboard.php" class="text-white text-decoration-none">
-                ⚖️ CRM Abogados
-            </a>
-        </h1>
-        
-        <div class="navbar-nav flex-row order-md-last">
-            <div class="nav-item dropdown">
-                <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-                    <span class="avatar avatar-sm bg-light text-primary">👤</span>
-                    <div class="d-none d-xl-block ps-2">
-                        <div class="text-white"><?php echo htmlspecialchars($_SESSION['nombre'] ?? 'Mi Cuenta'); ?></div>
-                    </div>
-                </a>
-                <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                    <a href="perfil.php" class="dropdown-item">Ajustes de Perfil</a>
-                    <div class="dropdown-divider"></div>
-                    <a href="logout.php" class="dropdown-item text-danger">Cerrar Sesión</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="collapse navbar-collapse" id="navbar-menu">
-            <div class="d-flex flex-column flex-md-row flex-fill align-items-stretch align-items-md-center">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="dashboard.php">
-                            <span class="nav-link-title">Inicio</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="leads.php">
-                            <span class="nav-link-title">Clientes</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="calendario.php">
-                            <span class="nav-link-title">📅 Agenda</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</header>
-
-<div class="page">
-    <div class="page-wrapper">
->>>>>>> 86b9197 (se crea el repositorio)
