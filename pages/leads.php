@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 session_start();
 if (!isset($_SESSION['usuario_id'])) { header("Location: ../index.php"); exit(); }
@@ -91,4 +92,163 @@ include '../includes/header.php';
     </div>
 </div>
 
+=======
+<?php
+session_start();
+if (!isset($_SESSION['usuario_id'])) {
+    header("Location: ../index.php");
+    exit();
+}
+
+require_once '../includes/db.php';
+
+// 1. CAPTURAR FILTROS (Buscador y Dropdowns)
+$busqueda = $_GET['buscar'] ?? '';
+$filtro_estado = $_GET['estado'] ?? '';
+$filtro_tipo = $_GET['tipo'] ?? '';
+
+// 2. CONSTRUIR LA CONSULTA SQL DINÁMICA
+$sql = "SELECT * FROM leads WHERE 1=1";
+$params = [];
+
+if (!empty($busqueda)) {
+    $sql .= " AND (nombre_completo LIKE ? OR email LIKE ?)";
+    $params[] = "%$busqueda%";
+    $params[] = "%$busqueda%";
+}
+
+if (!empty($filtro_estado)) {
+    $sql .= " AND estado = ?";
+    $params[] = $filtro_estado;
+}
+
+if (!empty($filtro_tipo)) {
+    $sql .= " AND tipo_caso = ?";
+    $params[] = $filtro_tipo;
+}
+
+$sql .= " ORDER BY fecha_creacion DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$leads = $stmt->fetchAll();
+
+include '../includes/header.php';
+?>
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col">
+                <h2 class="page-title">Clientes Potenciales (Leads)</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="agregar-lead.php" class="btn btn-primary">+ Nuevo Lead</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-body">
+    <div class="container-xl">
+        
+        <?php if (isset($_GET['mensaje']) && $_GET['mensaje'] == 'eliminado'): ?>
+            <div class="alert alert-success alert-dismissible" role="alert">
+                <div class="d-flex">
+                    <div>✅ El cliente ha sido eliminado de la base de datos.</div>
+                </div>
+                <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+            </div>
+        <?php endif; ?>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <form action="" method="GET" class="row g-2">
+                    <div class="col-md-4">
+                        <input type="text" name="buscar" class="form-control" placeholder="Buscar por nombre o email..." value="<?php echo htmlspecialchars($busqueda); ?>">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="estado" class="form-select">
+                            <option value="">Todos los estados</option>
+                            <option value="nuevo" <?php echo $filtro_estado == 'nuevo' ? 'selected' : ''; ?>>Nuevo</option>
+                            <option value="contactado" <?php echo $filtro_estado == 'contactado' ? 'selected' : ''; ?>>Contactado</option>
+                            <option value="consulta_agendada" <?php echo $filtro_estado == 'consulta_agendada' ? 'selected' : ''; ?>>Consulta Agendada</option>
+                            <option value="contratado" <?php echo $filtro_estado == 'contratado' ? 'selected' : ''; ?>>Contratado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="tipo" class="form-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="civil" <?php echo $filtro_tipo == 'civil' ? 'selected' : ''; ?>>Civil</option>
+                            <option value="penal" <?php echo $filtro_tipo == 'penal' ? 'selected' : ''; ?>>Penal</option>
+                            <option value="familiar" <?php echo $filtro_tipo == 'familiar' ? 'selected' : ''; ?>>Familiar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-light w-100">Filtrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table card-table table-vcenter text-nowrap">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email / Teléfono</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($leads as $lead): ?>
+                        <tr>
+                            <td><strong><?php echo htmlspecialchars($lead['nombre_completo']); ?></strong></td>
+                            <td class="small">
+                                <?php echo htmlspecialchars($lead['email']); ?><br>
+                                <span class="text-muted"><?php echo htmlspecialchars($lead['telefono']); ?></span>
+                            </td>
+                            <td class="text-capitalize"><?php echo $lead['tipo_caso']; ?></td>
+                            <td>
+                                <?php
+                                $color = 'bg-secondary';
+                                if($lead['estado'] == 'nuevo') $color = 'bg-blue';
+                                if($lead['estado'] == 'contactado') $color = 'bg-yellow';
+                                if($lead['estado'] == 'consulta_agendada') $color = 'bg-orange';
+                                if($lead['estado'] == 'contratado') $color = 'bg-green';
+                                ?>
+                                <span class="badge <?php echo $color; ?> text-white"><?php echo $lead['estado']; ?></span>
+                            </td>
+                            <td><?php echo date('d/m/Y', strtotime($lead['fecha_creacion'])); ?></td>
+                            <td>
+                                <div class="btn-list flex-nowrap">
+                                    <a href="ver-lead.php?id=<?php echo $lead['id']; ?>" class="btn btn-sm btn-outline-primary">Ver</a>
+                                    
+                                    <a href="eliminar-lead.php?id=<?php echo $lead['id']; ?>" 
+                                       class="btn btn-sm btn-outline-danger" 
+                                       onclick="return confirm('¿Estás seguro de que deseas eliminar a <?php echo addslashes($lead['nombre_completo']); ?>? Esta acción no se puede deshacer.');">
+                                       Borrar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                        <?php if(empty($leads)): ?>
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No se encontraron clientes con esos filtros.</td>
+                        </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+>>>>>>> 86b9197 (se crea el repositorio)
 <?php include '../includes/footer.php'; ?>
